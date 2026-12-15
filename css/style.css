@@ -632,3 +632,7 @@ body:has(.news-top) .nav { background: rgba(14,12,10,0.95); border-bottom-color:
 /* Placeholder where a portrait will go (same size as a tall photo frame) */
 .frame.photo-pending { aspect-ratio: 3 / 4; display: grid; place-items: center; background: #1b1916; border: 1px dashed rgba(255,255,255,0.28); }
 .frame.photo-pending span { font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }
+
+/* A second part inside one numbered event section */
+.activation .sub-activation { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line-dark); }
+.activation .sub-activation h4 { margin-bottom: 8px; }
