@@ -21,9 +21,25 @@ jobs:
       - name: Leave out files that are not part of the site
         run: rm -rf .github .gitignore
 
+      # The saved token may carry stray spaces or blank lines from pasting.
+      # Keep only its first non-empty line, with surrounding spaces removed.
+      - name: Tidy the saved Cloudflare token
+        env:
+          RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RAW_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          token="$(printf '%s' "$RAW_TOKEN" | tr -d '\r' | awk 'NF {gsub(/^[ \t]+|[ \t]+$/, ""); print; exit}')"
+          account="$(printf '%s' "$RAW_ACCOUNT" | tr -d '\r' | awk 'NF {gsub(/^[ \t]+|[ \t]+$/, ""); print; exit}')"
+          if [ -z "$token" ]; then echo "The CLOUDFLARE_API_TOKEN secret is empty."; exit 1; fi
+          echo "::add-mask::$token"
+          echo "::add-mask::$account"
+          echo "Token length after tidying: ${#token} characters"
+          echo "CF_API_TOKEN=$token" >> "$GITHUB_ENV"
+          echo "CF_ACCOUNT_ID=$account" >> "$GITHUB_ENV"
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ env.CF_API_TOKEN }}
+          accountId: ${{ env.CF_ACCOUNT_ID }}
           command: pages deploy . --project-name=culture-legends --branch=main
