@@ -647,3 +647,14 @@ body:has(.news-top) .nav { background: rgba(14,12,10,0.95); border-bottom-color:
 .card.card-wide .card-body h3 { font-size: clamp(28px, 3vw, 44px); }
 .card.card-wide .card-body p { font-size: 18px; line-height: 1.6; }
 @media (max-width: 760px) { .card.card-wide { grid-template-columns: 1fr; } }
+
+/* Artist background inside the wide campaign card */
+.card.card-wide { align-items: start; }
+.card.card-wide > .frame { position: sticky; top: 90px; }
+.card.card-wide > .frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.card-about { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.card-about .role { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 10px 0 18px; line-height: 1.7; }
+.card.card-wide .card-about p:not(.role) { font-size: 16.5px; }
+.card-about .handle { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); }
+.card-about p:not(.role) + p { margin-top: 14px; }
+@media (max-width: 760px) { .card.card-wide > .frame { position: static; } }
