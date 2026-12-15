@@ -636,3 +636,7 @@ body:has(.news-top) .nav { background: rgba(14,12,10,0.95); border-bottom-color:
 /* A second part inside one numbered event section */
 .activation .sub-activation { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line-dark); }
 .activation .sub-activation h4 { margin-bottom: 8px; }
+
+/* Subtitle under a section heading */
+.section-head .subtitle { margin: 12px 0 0; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(20px, 2vw, 30px); line-height: 1.2; color: var(--gold); }
+.on-paper .section-head .subtitle { color: var(--red); }
