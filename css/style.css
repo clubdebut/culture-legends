@@ -608,3 +608,4 @@ h4 { font-size: 21px; line-height: 1.15; letter-spacing: 0; }
 /* About page: keep "wear, see & feel" together; longer spotlight headline */
 @media (min-width: 520px) { .nowrap { white-space: nowrap; } }
 .bio h2.bio-headline { font-size: clamp(28px, 3.2vw, 50px); line-height: 1.1; }
+.keep { white-space: nowrap; }
