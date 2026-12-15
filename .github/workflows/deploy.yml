@@ -39,6 +39,9 @@ jobs:
             echo "::add-mask::$cand"
             ok_pages="$(curl -s -H "Authorization: Bearer $cand" "https://api.cloudflare.com/client/v4/accounts/$account/pages/projects/culture-legends" | grep -c '"success":true' || true)"
             echo "Candidate $n: ${#cand} characters, can see the Pages project: $ok_pages"
+            echo "  Cloudflare says (token check): $(curl -s -H "Authorization: Bearer $cand" https://api.cloudflare.com/client/v4/user/tokens/verify | grep -oE '"(errors|messages)":\[[^]]*\]' | head -c 300)"
+            echo "  Cloudflare says (project): $(curl -s -H "Authorization: Bearer $cand" "https://api.cloudflare.com/client/v4/accounts/$account/pages/projects/culture-legends" | grep -oE '"errors":\[[^]]*\]' | head -c 300)"
+            echo "  Account id length: ${#account}"
             if [ -z "$good" ] && [ "$ok_pages" != "0" ]; then good="$cand"; fi
           done
           echo "Token-shaped pieces found in the secret: $n"
