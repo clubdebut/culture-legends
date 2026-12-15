@@ -613,3 +613,7 @@ h4 { font-size: 21px; line-height: 1.15; letter-spacing: 0; }
 /* Events page: newspaper header sits at the very top, below the fixed menu */
 .news.news-top { padding-top: clamp(116px, 10vw, 156px); padding-bottom: clamp(40px, 5vw, 72px); }
 body:has(.news-top) .nav { background: rgba(14,12,10,0.95); border-bottom-color: var(--line); }
+
+/* A frame that spans both columns of a two-column grid */
+.grid.c2 > .frame.span-2 { grid-column: 1 / -1; }
+.frame.span-2 img { aspect-ratio: 2 / 1; }
