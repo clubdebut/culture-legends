@@ -569,3 +569,8 @@ h4 { font-size: 21px; line-height: 1.15; letter-spacing: 0; }
   .young-col:first-child { border-bottom: 1px solid var(--news-ink); }
 }
 @media (max-width: 480px) { .young-col article { grid-template-columns: 1fr; } .young-col .news-no { grid-row: auto; padding: 0 0 6px; } }
+
+/* Voices section: portraits in black and white */
+.news-legends .legend img { object-position: 50% 15%; }
+.news-legends .legend img[src*="herc"] { object-position: 78% 0%; }
+.news-legends .legend::after { background: linear-gradient(180deg, rgba(14,12,10,0.45) 0%, rgba(14,12,10,0) 28%, rgba(14,12,10,0) 45%, rgba(14,12,10,0.94) 100%); }
