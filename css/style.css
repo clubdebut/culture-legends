@@ -609,3 +609,7 @@ h4 { font-size: 21px; line-height: 1.15; letter-spacing: 0; }
 @media (min-width: 520px) { .nowrap { white-space: nowrap; } }
 .bio h2.bio-headline { font-size: clamp(28px, 3.2vw, 50px); line-height: 1.1; }
 .keep { white-space: nowrap; }
+
+/* Events page: newspaper header sits at the very top, below the fixed menu */
+.news.news-top { padding-top: clamp(116px, 10vw, 156px); padding-bottom: clamp(40px, 5vw, 72px); }
+body:has(.news-top) .nav { background: rgba(14,12,10,0.95); border-bottom-color: var(--line); }
