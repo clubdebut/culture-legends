@@ -577,3 +577,11 @@ h4 { font-size: 21px; line-height: 1.15; letter-spacing: 0; }
 
 /* Numbered list inside a card */
 .card-body .card-list { margin: 0; padding-left: 1.25em; font-size: 15.5px; line-height: 1.5; display: grid; gap: 8px; }
+
+/* Sponsor card: event / product / impact collage with the Club Debut logo */
+.sponsor-collage { position: relative; aspect-ratio: 16 / 10; display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; }
+.frame.wide.sponsor-collage img { aspect-ratio: auto; width: 100%; height: 100%; object-fit: cover; min-width: 0; }
+.sponsor-collage img[src*="biggz-ride"] { object-position: 50% 18%; }
+.sponsor-collage::after { content: ""; position: absolute; inset: 0; background: rgba(14,12,10,0.8); }
+.frame.wide.sponsor-collage .collage-logo { position: absolute; z-index: 1; top: 50%; left: 50%; width: auto; height: 74%; transform: translate(-50%, -50%); object-fit: contain; }
+.card:hover .sponsor-collage .collage-logo { transform: translate(-50%, -50%); }
