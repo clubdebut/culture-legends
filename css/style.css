@@ -617,3 +617,6 @@ body:has(.news-top) .nav { background: rgba(14,12,10,0.95); border-bottom-color:
 /* A frame that spans both columns of a two-column grid */
 .grid.c2 > .frame.span-2 { grid-column: 1 / -1; }
 .frame.span-2 img { aspect-ratio: 2 / 1; }
+
+/* Events page: date label above a bio name */
+.bio .eyebrow { display: inline-flex; margin-bottom: 14px; }
