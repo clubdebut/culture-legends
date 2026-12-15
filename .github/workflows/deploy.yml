@@ -22,9 +22,9 @@ jobs:
         run: rm -rf .github .gitignore
 
       # The saved secret may be the bare token, or the whole "test this token"
-      # command copied from Cloudflare. Pull out every token-shaped piece, try
-      # each against Cloudflare and keep the first that works. Nothing secret
-      # is printed.
+      # command copied from Cloudflare. Pull out every token-shaped piece and
+      # keep the first one Cloudflare confirms is valid. Nothing secret is
+      # printed.
       - name: Find the working Cloudflare token
         env:
           RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -37,15 +37,11 @@ jobs:
           for cand in $(printf '%s' "$RAW_TOKEN" | tr -d '\r' | grep -oE '[A-Za-z0-9_-]{30,}' || true); do
             n=$((n+1))
             echo "::add-mask::$cand"
-            ok_pages="$(curl -s -H "Authorization: Bearer $cand" "https://api.cloudflare.com/client/v4/accounts/$account/pages/projects/culture-legends" | grep -c '"success":true' || true)"
-            echo "Candidate $n: ${#cand} characters, can see the Pages project: $ok_pages"
-            echo "  Cloudflare says (token check): $(curl -s -H "Authorization: Bearer $cand" https://api.cloudflare.com/client/v4/user/tokens/verify | grep -oE '"(errors|messages)":\[[^]]*\]' | head -c 300)"
-            echo "  Cloudflare says (project): $(curl -s -H "Authorization: Bearer $cand" "https://api.cloudflare.com/client/v4/accounts/$account/pages/projects/culture-legends" | grep -oE '"errors":\[[^]]*\]' | head -c 300)"
-            echo "  Account id length: ${#account}"
-            if [ -z "$good" ] && [ "$ok_pages" != "0" ]; then good="$cand"; fi
+            valid="$(curl -s -H "Authorization: Bearer $cand" https://api.cloudflare.com/client/v4/user/tokens/verify | grep -cE '"success": ?true' || true)"
+            echo "Candidate $n: ${#cand} characters, valid Cloudflare token: $valid"
+            if [ -z "$good" ] && [ "$valid" != "0" ]; then good="$cand"; fi
           done
-          echo "Token-shaped pieces found in the secret: $n"
-          if [ -z "$good" ]; then echo "Nothing in the secret works as a Cloudflare token for this project."; exit 1; fi
+          if [ -z "$good" ]; then echo "Nothing in the CLOUDFLARE_API_TOKEN secret is a valid Cloudflare token."; exit 1; fi
           echo "CF_API_TOKEN=$good" >> "$GITHUB_ENV"
           echo "CF_ACCOUNT_ID=$account" >> "$GITHUB_ENV"
 
